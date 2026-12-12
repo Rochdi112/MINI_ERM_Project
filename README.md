@@ -1,98 +1,63 @@
-# 🛠️ MINI_ERM_Project — ERP Technique pour MIF Maroc
+# Mini-ERP technique — MIF Maroc
 
-Ce projet est un **Mini-ERP Web** développé avec Django, TailwindCSS, HTMX et WeasyPrint, conçu pour la **gestion des interventions techniques** de l’entreprise **MIF Maroc**.
+Application web Django pour la gestion des interventions techniques de MIF Maroc :
+clients, techniciens, matériels, planification et rapports PDF.
 
----
-
-## 📦 Fonctionnalités principales
-
-- 🧾 Gestion des clients, techniciens, matériels
-- 📅 Planification des interventions (correctives et préventives)
-- 📄 Rapports d’intervention exportables en PDF
-- 📊 Tableau de bord synthétique avec KPIs
-- 🔒 Authentification et rôles (à implémenter)
+Une version plus légère et monolithique du même domaine métier que
+[PFE_ERP_BackEnd_MIF_Maroc](https://github.com/Rochdi112/PFE_ERP_BackEnd_MIF_Maroc),
+construite avec le rendu côté serveur plutôt qu'une API et un frontend séparés.
 
 ---
 
-## 📁 Structure du projet
+## Modules
 
-```
+| Application Django | Rôle |
+| --- | --- |
+| `app_clients` | Clients, sites et coordonnées |
+| `app_techniciens` | Techniciens, compétences et disponibilité |
+| `app_materiels` | Parc matériel et historique de maintenance |
+| `app_interventions` | Interventions correctives et préventives, planification |
+| `app_rapports` | Génération de rapports PDF |
 
-MINI\_ERM\_Project/
-├── config/              # Paramètres Django
-├── core/                # Dashboard global
-├── app\_clients/         # Module clients
-├── app\_techniciens/     # Module techniciens
-├── app\_materiels/       # Module matériels
-├── app\_interventions/   # Module interventions
-├── app\_rapports/        # Module rapports PDF
-├── templates/           # Templates HTML (HTMX + Tailwind)
-├── static/              # Fichiers CSS / JS
-├── media/               # Dossiers fichiers PDF générés
-├── docs/                # Documentation et captures
-└── manage.py
+## Stack
 
-````
+- **Django 5** et PostgreSQL (`psycopg2`, `dj-database-url`)
+- **Tailwind CSS** pour les styles, **HTMX** et **Alpine.js** pour l'interactivité sans
+  framework frontend
+- **WeasyPrint** pour les rapports PDF
+- **Gunicorn** pour le service, `Procfile` pour le déploiement
+- Intégration continue via GitHub Actions (`.github/workflows/django.yml`)
 
----
+L'approche HTMX évite une application monopage : les pages sont rendues par Django et
+seules les parties qui changent sont remplacées.
 
-## 🚀 Installation locale (Windows / Linux / MacOS)
+## Lancer le projet
 
 ```bash
-git clone https://github.com/Rochdi112/MINI_ERM_Project.git
-cd MINI_ERM_Project
-
-python -m venv venv
-# Windows :
-venv\Scripts\activate
-# Linux / Mac :
-source venv/bin/activate
-
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+
+cp .env.example .env          # renseigner DATABASE_URL et SECRET_KEY
 python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver
-````
-
----
-
-## ⚙️ Déploiement (Render ou Railway)
-
-### 📄 Fichier `Procfile`
-
-```
-web: gunicorn config.wsgi --log-file -
 ```
 
-### ✅ Dépendances déployées dans `requirements.txt`
+L'application est alors sur `http://localhost:8000`, l'administration sur `/admin`.
 
-* Django
-* WeasyPrint
-* Gunicorn
-* Psycopg2 (si PostgreSQL utilisé)
+Pour les styles :
 
----
+```bash
+npm install
+npx tailwindcss -i ./static/src/input.css -o ./static/dist/output.css --watch
+```
 
-## 📄 Documentation
+## Rapports
 
-* [`docs/manuel_utilisateur.md`](docs/manuel_utilisateur.md)
-* [`docs/manuel_deploiement.md`](docs/manuel_deploiement.md)
-* [`docs/captures/`](docs/captures/) — captures du dashboard, PDF, etc.
+Les rapports d'intervention sont rendus en HTML puis convertis en PDF par WeasyPrint.
+Sous Linux, WeasyPrint demande les bibliothèques système `libpango` et `libcairo`.
 
----
+## Auteur
 
-## 🧠 Auteur
-
-**Rochdi Sabir** — Étudiant ingénieur DLTI (5e année)
-**Projet de Fin d’Études – MIF Maroc** – 2025
-
----
-
-## ✅ Statut
-
-✅ MVP fonctionnel codé et structuré
-🛠️ Préparation à la soutenance en cours
-📤 Déploiement prévu sur [Render.com](https://render.com)
-
-````
-
----
+Sabir Rochdi — Casablanca, Maroc
+[linkedin.com/in/sabir-rochdi](https://www.linkedin.com/in/sabir-rochdi/)
